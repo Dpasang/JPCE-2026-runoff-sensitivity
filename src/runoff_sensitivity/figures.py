@@ -13,24 +13,41 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import BoundaryNorm, ListedColormap
+from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 from . import config, io, maps, stats
 
+#: Interquartile band and multi-model-median line used in Fig. 1.
+BAND_GREY = "0.80"
+MEDIAN_RED = "#E30A0A"
+
+#: House style of the published figure set: serif type, fully boxed axes and
+#: inward ticks on all four sides. Map panels suppress their ticks in
+#: ``maps.draw_coastlines``, so the tick settings only affect the chart panels.
 plt.rcParams.update(
     {
-        "font.family": "sans-serif",
-        "font.sans-serif": ["DejaVu Sans", "Arial"],
-        "font.size": 8,
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "Nimbus Roman", "DejaVu Serif"],
+        "font.size": 8.5,
         "axes.titlesize": 9,
-        "axes.labelsize": 8,
-        "xtick.labelsize": 7,
-        "ytick.labelsize": 7,
-        "legend.fontsize": 7,
+        "axes.labelsize": 9,
+        "xtick.labelsize": 8,
+        "ytick.labelsize": 8,
+        "legend.fontsize": 8,
+        "axes.linewidth": 0.9,
+        "axes.spines.top": True,
+        "axes.spines.right": True,
+        "xtick.direction": "in",
+        "ytick.direction": "in",
+        "xtick.top": True,
+        "ytick.right": True,
+        "xtick.major.size": 4,
+        "ytick.major.size": 4,
+        "xtick.major.width": 0.9,
+        "ytick.major.width": 0.9,
         "pdf.fonttype": 42,
         "svg.fonttype": "none",
-        "axes.spines.top": False,
-        "axes.spines.right": False,
     }
 )
 
@@ -60,6 +77,8 @@ def fig1_median_curves(members: list[dict]):
     by_level = {level: [r for r in members if float(r["nominal_level"]) == level] for level in levels}
 
     fig, ax = plt.subplots(figsize=(7.1, 4.4))
+    fig.subplots_adjust(left=0.115, right=0.975, bottom=0.145, top=0.965)
+
     low, high, median = [], [], []
     for level in levels:
         values = np.array([float(r["global_change_pct"]) for r in by_level[level]])
@@ -71,8 +90,9 @@ def fig1_median_curves(members: list[dict]):
     high = np.array([0.0] + high)
     median = np.array([0.0] + median)
 
-    ax.fill_between(x, low, high, color="0.72", alpha=0.75, linewidth=0, label="interquartile", zorder=1)
+    ax.fill_between(x, low, high, color=BAND_GREY, linewidth=0, label="interquartile", zorder=1)
 
+    scenario_handles = []
     for scenario, color in config.SCENARIO_COLORS.items():
         xs, ys = [0.0], [0.0]
         for level in levels:
@@ -84,22 +104,86 @@ def fig1_median_curves(members: list[dict]):
             xs,
             ys,
             marker=config.SCENARIO_MARKERS[scenario],
-            markersize=5,
-            linewidth=1.5,
+            markersize=8.5,
+            linewidth=2.0,
             color=color,
-            markeredgecolor="0.25",
-            markeredgewidth=0.4,
+            markeredgecolor="0.15",
+            markeredgewidth=0.7,
             label=config.SCENARIO_LABELS[scenario],
             zorder=3,
         )
+        scenario_handles.append(
+            Line2D(
+                [],
+                [],
+                color=color,
+                marker=config.SCENARIO_MARKERS[scenario],
+                markersize=8.5,
+                linewidth=2.0,
+                markeredgecolor="0.15",
+                markeredgewidth=0.7,
+                label=config.SCENARIO_LABELS[scenario],
+            )
+        )
 
-    ax.plot(x, median, "o", color="#D62728", markersize=6.5, label="multi-model median", zorder=5)
-    ax.axhline(0, color="0.55", linewidth=0.6, zorder=0)
-    ax.set_xlabel("GMT warming above 1971–2000 average (°C)")
-    ax.set_ylabel("Relative change in global runoff (%)")
-    ax.set_xlim(-0.1, 4.2)
-    ax.set_ylim(0, None)
-    ax.legend(loc="upper left", frameon=False, ncol=2, columnspacing=1.6, handletextpad=0.6)
+    ax.plot(
+        x,
+        median,
+        color=MEDIAN_RED,
+        linewidth=3.0,
+        marker="o",
+        markersize=8.5,
+        markeredgecolor=MEDIAN_RED,
+        markeredgewidth=0.5,
+        zorder=4,
+    )
+
+    # Fig. 1 keeps the larger type of the published panel, so the sizes are set
+    # here rather than inherited from the module-wide style.
+    ax.set_xlabel("GMT warming above 1971–2000 average (°C)", fontsize=12.5)
+    ax.set_ylabel("Relative change in runoff (%)", fontsize=12.5)
+    ax.tick_params(labelsize=11)
+    ax.set_xlim(-0.06, 4.06)
+    ax.set_ylim(0, 17)
+    ax.set_xticks(np.arange(0, 4.01, 0.5))
+    ax.set_yticks(np.arange(0, 16.1, 2))
+
+    # Two legends so the scenario keys form one column and the summary keys a second.
+    first = ax.legend(
+        handles=scenario_handles,
+        loc="upper left",
+        bbox_to_anchor=(0.015, 0.955),
+        frameon=False,
+        borderaxespad=0.0,
+        handlelength=2.3,
+        labelspacing=0.38,
+        handletextpad=0.7,
+        fontsize=11,
+    )
+    ax.add_artist(first)
+    ax.legend(
+        handles=[
+            Patch(facecolor=BAND_GREY, edgecolor="none", label="interquartile"),
+            Line2D(
+                [],
+                [],
+                color=MEDIAN_RED,
+                marker="o",
+                markersize=8.5,
+                linewidth=3.0,
+                markeredgecolor=MEDIAN_RED,
+                label="multi-model median",
+            ),
+        ],
+        loc="upper left",
+        bbox_to_anchor=(0.435, 0.955),
+        frameon=False,
+        borderaxespad=0.0,
+        handlelength=2.3,
+        labelspacing=0.38,
+        handletextpad=0.7,
+        fontsize=11,
+    )
     return fig
 
 
@@ -320,7 +404,7 @@ def figs2_relative_absolute(fields: dict):
         )
         ax.set_title(title, loc="left")
         fig.colorbar(image, ax=ax, orientation="horizontal", extend="both", label=unit, fraction=0.05, pad=0.02)
-    fig.subplots_adjust(top=0.97, bottom=0.04, left=0.03, right=0.97, hspace=0.12)
+    fig.subplots_adjust(top=0.97, bottom=0.09, left=0.03, right=0.97, hspace=0.20)
     return fig
 
 
