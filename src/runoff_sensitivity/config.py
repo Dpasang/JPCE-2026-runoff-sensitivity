@@ -12,9 +12,14 @@ DATA = ROOT / "data"
 TABLES = DATA / "tables"
 DERIVED = DATA / "derived"
 GEO = DATA / "geo"
+MASKS = ROOT / "masks"
 OUTPUTS = ROOT / "outputs"
 FIGURES = OUTPUTS / "figures"
 TABLES_OUT = OUTPUTS / "tables"
+
+#: The binary land mask ships with the repository: it is a 0/1 mask derived from
+#: the model grid and contains no model output, so it can be redistributed.
+MASK_FILE = MASKS / "common_binary_land_mask.nc"
 
 #: Where the input data come from. The model output is not redistributed with
 #: this repository; it is obtained from the ESGF archives. The derived tables
