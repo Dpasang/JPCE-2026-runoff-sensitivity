@@ -11,8 +11,11 @@ rise in CMIP6, and compares the retained CMIP3, CMIP5 and CMIP6 sensitivity
 fields to identify **candidate** regions where the three generation-level
 medians share a signed response above a common magnitude threshold.
 
-This repository contains **code only**. The input data are archived separately
-(see [Input data](#input-data)).
+This repository contains **code only**, released under the MIT licence (see
+[`LICENSE`](LICENSE)). The input data are archived separately (see
+[Input data](#input-data)); the CMIP model output is not redistributed here and
+remains subject to the terms of the ESGF archives and of the modelling centres
+that produced it.
 
 ## Repository layout
 
