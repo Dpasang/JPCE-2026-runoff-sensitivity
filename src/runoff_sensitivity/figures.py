@@ -217,7 +217,7 @@ def fig3_fields(lat, lon, sensitivity, fpn, support):
             if row == 2:
                 images.append(image)
     for col in range(2):
-        cax = fig.add_axes([0.06 + col * 0.5, 0.05, 0.38, 0.014])
+        cax = fig.add_axes([0.06 + col * 0.5, 0.078, 0.38, 0.014])
         label = "Sensitivity (% °C⁻¹)" if col == 0 else "FPN (%)"
         fig.colorbar(images[col], cax=cax, orientation="horizontal", extend="both", label=label)
     fig.subplots_adjust(left=0.03, right=0.98, top=0.97, bottom=0.12, hspace=0.12, wspace=0.06)
@@ -292,10 +292,11 @@ def fig4_frequency_zonal(lat, sensitivity, support):
     fig.legend(
         handles=[Patch(facecolor=config.GEN_COLORS[g], label=f"CMIP{g}") for g in config.GENERATIONS],
         loc="upper center",
+        bbox_to_anchor=(0.5, 0.985),
         ncol=3,
         frameon=False,
     )
-    fig.subplots_adjust(top=0.85, bottom=0.14, left=0.09, right=0.97, wspace=0.3)
+    fig.subplots_adjust(top=0.87, bottom=0.14, left=0.09, right=0.97, wspace=0.3)
     return fig, rows
 
 
