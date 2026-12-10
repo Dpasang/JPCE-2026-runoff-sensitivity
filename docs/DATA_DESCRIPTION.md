@@ -2,12 +2,13 @@
 
 All files are derived products. No raw CMIP output is redistributed here.
 
-The files described below are **not** stored in this repository. CMIP6 and CMIP5
-model output is available from ESGF (see `../data/README.md` for the exact
-portals, experiments and variables). The derived inputs that the scripts read
-are available from the corresponding author on reasonable request; place them
-under `data/tables/` and `data/derived/` and verify with
-`scripts/00_check_data.py`.
+The seven tables and archived fields described below are **not** stored in this
+repository. CMIP6 and CMIP5 model output is available from ESGF (see
+`../data/README.md` for the exact portals, experiments and variables). The
+derived inputs that the scripts read are available from the corresponding author
+on reasonable request; place them under `data/tables/` and `data/derived/` and
+verify with `scripts/00_check_data.py`. The one exception is the binary land
+mask, which ships in `masks/` and is described at the end of this file.
 
 ## `data/tables/`
 
@@ -70,13 +71,15 @@ archived summaries across the available scenarios and warming levels; the
 upstream reduction order and weights cannot be reconstructed from them.
 Missing values use a fill value at or below -999.
 
-### `common_binary_land_mask.nc`
+### `masks/common_binary_land_mask.nc`
 
-`mask_array`, a binary land mask on the same grid. Cells equal to one are
-included with the full cosine-latitude weight, without fractional coastal-area
-multiplication. The mask excludes Antarctica and Greenland; `03_spatial_diagnostics.py`
-reports the retained cell counts south of 60° S and inside the Natural Earth
-Greenland polygons as an audit rather than relying on the file name.
+Included in this repository. NetCDF-3 file with `mask_array` (int32, 360 × 720,
+0.5° grid), `lat` and `lon`. Cells equal to one are included with the full
+cosine-latitude weight, without fractional coastal-area multiplication; the file
+contains 59,076 land cells. The mask excludes Antarctica and Greenland;
+`03_spatial_diagnostics.py` reports the retained cell counts south of 60° S and
+inside the Natural Earth Greenland polygons as an audit rather than relying on
+the file name. A copy under `data/derived/` is also accepted.
 
 ### `cmip6_corrected_maps_level_2.0.npz`
 
