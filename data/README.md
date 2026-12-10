@@ -1,6 +1,7 @@
 # Input data
 
-This repository ships **code only**. The model output is not redistributed here.
+This repository ships **code and the land mask only**. The model output is not
+redistributed here.
 
 ## Where the data come from
 
@@ -20,13 +21,17 @@ Section 2 of the manuscript.
 ## Direct inputs to the scripts
 
 The scripts read eight derived files, not the raw model output: five summary
-tables and three gridded products. They are the processed stage that the
-manuscript reports, and they are **available from the corresponding author on
-reasonable request**.
+tables and three gridded products. One of them, the binary land mask, is
+included in this repository under `masks/` because it contains no model output.
+The remaining seven are the processed stage that the manuscript reports, and they
+are **available from the corresponding author on reasonable request**.
 
 Expected location and names:
 
 ```
+masks/
+└── common_binary_land_mask.nc          <- included in this repository
+
 data/
 ├── tables/
 │   ├── cmip6_corrected_global_members.csv
@@ -36,9 +41,11 @@ data/
 │   └── archived_hotspot_threshold_sweep.csv
 └── derived/
     ├── archived_fpn_sen_cmips_1971-2000.nc
-    ├── common_binary_land_mask.nc
     └── cmip6_corrected_maps_level_2.0.npz
 ```
+
+A copy of the mask placed in `data/derived/` is also accepted, so an archive
+supplied by the author works without moving anything.
 
 ## Verifying an installation
 
@@ -48,7 +55,8 @@ python scripts/00_check_data.py
 
 The checker compares each file against `data/manifest.json` (byte size and
 SHA-256) and reports anything missing or altered, together with the download
-sources above.
+sources above. The land mask is reported separately: it should verify 1/1 on a
+fresh clone, while the other seven files read 0/7 until they are supplied.
 
 ## File list
 
@@ -60,7 +68,7 @@ sources above.
 | `tables/cmip6_corrected_low_runoff_agreement.csv` | 43,897 | `4b3d1abf62b9` | Baseline-runoff screen at 0, 1, 5, 10, 25 and 50 mm yr⁻¹ |
 | `tables/archived_hotspot_threshold_sweep.csv` | 56,707 | `f37493be3978` | Complete 0–20 % °C⁻¹ threshold sweep; input to Fig. S3 |
 | `derived/archived_fpn_sen_cmips_1971-2000.nc` | 8,332,981 | `47d031370f35` | Retained CMIP3/5/6 sensitivity and FPN fields on the common 0.5° grid |
-| `derived/common_binary_land_mask.nc` | 1,045,840 | `e5e0d46ff941` | Binary land mask, no fractional coastal weights, excludes Antarctica and Greenland |
+| `masks/common_binary_land_mask.nc` **(included)** | 1,045,840 | `e5e0d46ff941` | Binary land mask (1 = land, 0 = ocean), no fractional coastal weights, excludes Antarctica and Greenland |
 | `derived/cmip6_corrected_maps_level_2.0.npz` | 767,472 | `546138002c08` | Equal-model CMIP6 relative/absolute maps at nominal 2 °C; input to Fig. S2 |
 
 Column-level descriptions of every table and field are in
