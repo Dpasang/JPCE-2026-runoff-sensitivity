@@ -27,6 +27,7 @@ that produced it.
 | `scripts/02_linearity.py` | Linearity diagnostics of the retained model-scenario fits |
 | `scripts/03_spatial_diagnostics.py` | Mask audit, display limits, frequency table, overlap fractions |
 | `scripts/04_figures.py` | All main and supplementary figures |
+| `masks/` | Binary land mask used by the spatial diagnostics (included) |
 | `data/README.md` | Where to download the input data and how to install it |
 | `data/manifest.json` | Expected file names, sizes and SHA-256 checksums |
 | `docs/DATA_DESCRIPTION.md` | Column-level description of every table and field |
@@ -44,10 +45,12 @@ Model output is not redistributed with this repository.
   vector set and cached in `data/geo/` (public domain)
 
 The scripts read eight derived files (five summary tables, three gridded
-products) rather than the raw model output. Those processed inputs are available
-from the corresponding author on reasonable request; [`data/README.md`](data/README.md)
-lists the expected names, sizes and checksums, and `scripts/00_check_data.py`
-verifies an installation.
+products) rather than the raw model output. One of them, the binary land mask,
+ships with the repository in `masks/`: it is a 0/1 mask on the model grid,
+contains no model output, and is redistributed so that the spatial diagnostics
+can be rerun. The other seven are available from the corresponding author on
+reasonable request; [`data/README.md`](data/README.md) lists the expected names,
+sizes and checksums, and `scripts/00_check_data.py` verifies an installation.
 
 ## Quick start
 
