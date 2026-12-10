@@ -92,10 +92,18 @@ def load_retained_fields(path: Path | None = None):
 
 
 def load_land_mask(path: Path | None = None):
-    """Load the binary land mask as a boolean array plus its attributes."""
+    """Load the binary land mask as a boolean array plus its attributes.
+
+    The mask ships with the repository in ``masks/``. A copy placed in
+    ``data/derived/`` is used if it is present, so an unpacked author archive
+    still works without changes.
+    """
     from netCDF4 import Dataset
 
-    path = path or config.DERIVED / "common_binary_land_mask.nc"
+    if path is None:
+        path = config.MASK_FILE
+        if not path.exists():
+            path = config.DERIVED / "common_binary_land_mask.nc"
     if not path.exists():
         raise _missing("Land mask", path.name, path)
     with Dataset(path) as ds:
