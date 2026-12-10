@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Generated outputs (recreated by scripts/04_figures.py)
+outputs/figures/
+outputs/tables/
+!outputs/.gitkeep
+
+# Input data are archived separately; only the manifest and instructions are tracked
+data/tables/
+data/derived/
+data/geo/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
