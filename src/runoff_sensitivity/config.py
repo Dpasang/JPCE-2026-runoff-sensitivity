@@ -71,10 +71,10 @@ SCENARIO_COLORS = {
 }
 SCENARIO_MARKERS = {"ssp126": "s", "ssp245": "o", "ssp370": "^", "ssp585": "v"}
 SCENARIO_LABELS = {
-    "ssp126": "SSP1-2.6",
-    "ssp245": "SSP2-4.5",
-    "ssp370": "SSP3-7.0",
-    "ssp585": "SSP5-8.5",
+    "ssp126": "SSP126",
+    "ssp245": "SSP245",
+    "ssp370": "SSP370",
+    "ssp585": "SSP585",
 }
 
 #: Regional windows enlarged in Fig. S5 (name, [lon_min, lon_max, lat_min, lat_max]).
