@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this code or the derived data, please cite the article and this repository."
+title: "Cross-generation comparison of global runoff sensitivity and candidate hotspots - analysis code"
+abstract: >-
+  Analysis code and derived data reproducing the global equal-model CMIP6 runoff
+  sensitivity estimate, its model-bootstrap interval, the linearity diagnostics,
+  and the candidate cross-generation median-overlap regions.
+type: software
+version: 1.0.0
+date-released: "2026-12-10"
+license: MIT
+authors:
+  - family-names: Zhang
+    given-names: Xuejun
+  - family-names: Huang
+    given-names: Zhongwei
+  - family-names: Zhang
+    given-names: Jiexiang
+  - family-names: Qiu
+    given-names: Bing
+  - family-names: Luo
+    given-names: Yong
+  - family-names: Li
+    given-names: Chong
+  - family-names: Ning
+    given-names: Like
+repository-code: "https://github.com/Dpasang/JPCE-2026-runoff-sensitivity"
+keywords:
+  - runoff sensitivity
+  - CMIP6
+  - CMIP5
+  - CMIP3
+  - global mean temperature
+  - candidate hotspots
+preferred-citation:
+  type: article
+  title: "Cross-generation comparison of global runoff sensitivity and candidate hotspots"
+  journal: "Physics and Chemistry of the Earth"
+  authors:
+    - family-names: Zhang
+      given-names: Xuejun
+    - family-names: Huang
+      given-names: Zhongwei
+    - family-names: Zhang
+      given-names: Jiexiang
+    - family-names: Qiu
+      given-names: Bing
+    - family-names: Luo
+      given-names: Yong
+    - family-names: Li
+      given-names: Chong
+    - family-names: Ning
+      given-names: Like

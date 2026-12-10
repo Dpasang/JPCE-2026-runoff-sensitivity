@@ -1,0 +1,60 @@
+{
+  "note": "Model output is not redistributed with this repository. Download CMIP6 and CMIP5 from the ESGF archives below. The derived tables and archived fields listed under files are the direct inputs to the scripts and are available from the corresponding author on reasonable request.",
+  "sources": {
+    "cmip6": "https://esgf-node.llnl.gov/search/cmip6/",
+    "cmip5": "https://esgf-node.llnl.gov/search/cmip5/",
+    "cmip3": "https://esgf-node.llnl.gov/search/cmip3/",
+    "cmip6_variables": "mrro (Lmon) and tas (Amon); historical plus ssp126, ssp245, ssp370 and ssp585; 31 models",
+    "derived_inputs": "available from the corresponding author on reasonable request"
+  },
+  "files": [
+    {
+      "path": "data/tables/cmip6_corrected_global_members.csv",
+      "bytes": 103481,
+      "sha256": "c3f0069ae46707cab96651f73d33959bca8af4ce582902b46f8b844009467367",
+      "content": "485 complete-window CMIP6 responses; input to the preferred equal-model estimate"
+    },
+    {
+      "path": "data/tables/cmip6_corrected_linearity.csv",
+      "bytes": 13892,
+      "sha256": "73ad0da1e3dee0ea7d4e0c7ad657178f56e8130e7ae537f4d52a18ddfc92c622",
+      "content": "70 model-scenario linear fits; input to the slope and R2 summaries"
+    },
+    {
+      "path": "data/tables/cmip6_corrected_equal_model_summary.csv",
+      "bytes": 1564,
+      "sha256": "bf5b63f30dbeff6c6ac61077642fef53c40ee3e0a99c2d95f496e2b057afb22d",
+      "content": "level-specific medians and bootstrap intervals"
+    },
+    {
+      "path": "data/tables/cmip6_corrected_low_runoff_agreement.csv",
+      "bytes": 43897,
+      "sha256": "4b3d1abf62b93ee984aaf8c3391611399b1ad421e6a3e503d0882676c2365194",
+      "content": "baseline-runoff screen at 0, 1, 5, 10, 25 and 50 mm/yr"
+    },
+    {
+      "path": "data/tables/archived_hotspot_threshold_sweep.csv",
+      "bytes": 56707,
+      "sha256": "f37493be397846bc3bec202dc6663afba6284efe117f4ddd3f27b533ef54b934",
+      "content": "complete 0-20 %/degC threshold sweep; input to Fig. S3"
+    },
+    {
+      "path": "data/derived/archived_fpn_sen_cmips_1971-2000.nc",
+      "bytes": 8332981,
+      "sha256": "47d031370f35281e58fad68662e6ce12a5dc2356e7637b0bfe6c4132a9cb0033",
+      "content": "retained CMIP3/5/6 sensitivity and FPN fields on the common 0.5 deg grid"
+    },
+    {
+      "path": "data/derived/common_binary_land_mask.nc",
+      "bytes": 1045840,
+      "sha256": "e5e0d46ff94169af253ec1e6a13a3ade275365c13b90e69fb5ef101d8e0277a5",
+      "content": "binary land mask, no fractional coastal weights, excludes Antarctica and Greenland"
+    },
+    {
+      "path": "data/derived/cmip6_corrected_maps_level_2.0.npz",
+      "bytes": 767472,
+      "sha256": "546138002c08ce5a852257ab2bb7747e26330ae358509d362360bbc125da8f9d",
+      "content": "equal-model CMIP6 relative/absolute maps at nominal 2 degC; input to Fig. S2"
+    }
+  ]
+}
