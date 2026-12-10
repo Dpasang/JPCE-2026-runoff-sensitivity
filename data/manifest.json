@@ -1,11 +1,12 @@
 {
-  "note": "Model output is not redistributed with this repository. Download CMIP6 and CMIP5 from the ESGF archives below. The derived tables and archived fields listed under files are the direct inputs to the scripts and are available from the corresponding author on reasonable request.",
+  "note": "Model output is not redistributed with this repository. Download CMIP6 and CMIP5 from the ESGF archives below. The binary land mask ships with the repository in masks/ because it is derived from the grid and contains no model output. The remaining seven derived tables and archived fields listed under files are the direct inputs to the scripts and are available from the corresponding author on reasonable request.",
   "sources": {
     "cmip6": "https://esgf-node.llnl.gov/search/cmip6/",
     "cmip5": "https://esgf-node.llnl.gov/search/cmip5/",
     "cmip3": "https://esgf-node.llnl.gov/search/cmip3/",
     "cmip6_variables": "mrro (Lmon) and tas (Amon); historical plus ssp126, ssp245, ssp370 and ssp585; 31 models",
-    "derived_inputs": "available from the corresponding author on reasonable request"
+    "derived_inputs": "available from the corresponding author on reasonable request",
+    "land_mask": "masks/common_binary_land_mask.nc (included in this repository)"
   },
   "files": [
     {
@@ -45,10 +46,11 @@
       "content": "retained CMIP3/5/6 sensitivity and FPN fields on the common 0.5 deg grid"
     },
     {
-      "path": "data/derived/common_binary_land_mask.nc",
+      "path": "masks/common_binary_land_mask.nc",
       "bytes": 1045840,
       "sha256": "e5e0d46ff94169af253ec1e6a13a3ade275365c13b90e69fb5ef101d8e0277a5",
-      "content": "binary land mask, no fractional coastal weights, excludes Antarctica and Greenland"
+      "content": "binary land mask on the 0.5 deg grid (1 = land, 0 = ocean); no fractional coastal weights; excludes Antarctica and Greenland",
+      "shipped": true
     },
     {
       "path": "data/derived/cmip6_corrected_maps_level_2.0.npz",
